@@ -3,6 +3,8 @@ require (__DIR__ .'/vendor/autoload.php');
 
 use Slim\Factory\AppFactory;
 use App\Controllers\HomeController;
+use App\Controllers\ContactoController;
+use App\Controllers\BlogController;
 use Slim\Views\Twig;
 use Slim\Views\TwigMiddleware;
 
@@ -19,16 +21,9 @@ $app->addErrorMiddleware(true, true, true);
 
 $app->get('/',HomeController::class.':index' );
 
+$app->get('/contacto', ContactoController::class.':index');
 
-$app->get('/contacto', function($request, $response, $args){
-    $response->getBody()->write('Pagina contacto');
-    return $response;
-});
-
-$app->get('/blog', function($request, $response, $args){
-    $response->getBody()->write('Pagina blog');
-    return $response;
-});
+$app->get('/blog', BlogController::class.':index');
 
 
 $app->run();
